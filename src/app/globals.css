@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-cr-blue: #002B7F;
+  --color-cr-red: #CE1126;
+  --color-cr-blue-light: #1a4da3;
+  --color-cr-red-light: #e83a4a;
+}
+
+:root {
+  --background: #fafafa;
+  --foreground: #18181b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b;
+    --foreground: #fafafa;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+/* CR flag stripe pattern for decorative elements */
+.cr-stripes {
+  background: repeating-linear-gradient(
+    0deg,
+    #002B7F 0px,
+    #002B7F 3px,
+    #FFFFFF 3px,
+    #FFFFFF 6px,
+    #CE1126 6px,
+    #CE1126 9px,
+    #FFFFFF 9px,
+    #FFFFFF 12px,
+    #002B7F 12px,
+    #002B7F 15px
+  );
 }
